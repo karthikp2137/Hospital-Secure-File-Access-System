@@ -1,120 +1,377 @@
-# 🏥 Hospital Secure File Access System
+# 🏥 Hospital Management & Healthcare Platform
 
-A full-stack healthcare management platform designed to provide **secure and controlled access to patient medical records**.
+A full-stack healthcare management web application that connects **patients, doctors, and administrators** through a unified platform.
 
-The system allows patients to upload and manage their medical files while giving them control over which doctors can access those records. Doctors can request access to specific files, and patients can approve, reject, or revoke those requests.
+The system enables patients to discover doctors, view their available schedules, book appointments, manage medical records, and control access to those records. Doctors can manage their profiles and schedules, handle appointments, request access to patient records, and maintain consultation information.
 
-The platform also includes doctor management, appointments, consultation notes, reviews, and notifications.
+The platform also includes **role-based authentication, doctor approval, notifications, reviews, consultation notes, and secure medical-record access**.
 
 ---
 
-## ✨ Features
+## 🌟 Overview
 
-### 👤 Patient
+Managing healthcare involves much more than simply booking an appointment. Patients need a way to find doctors, check their availability, schedule consultations, maintain medical records, and share those records when necessary.
 
-* Register and log in securely
-* Manage patient profile
+This project brings these workflows together into one application.
+
+```text
+                         HEALTHCARE PLATFORM
+                                  │
+              ┌───────────────────┼───────────────────┐
+              │                   │                   │
+              ▼                   ▼                   ▼
+        Patient Services    Doctor Services      Administration
+              │                   │                   │
+        Find Doctors         Manage Profile       Doctor Approval
+        View Slots           Set Schedule          Platform Control
+        Book Appointment     Manage Appointments
+        Medical Records      Request Records
+        Reviews              Consultation Notes
+              │                   │
+              └─────────┬─────────┘
+                        ▼
+                  Notifications
+```
+
+---
+
+# ✨ Key Features
+
+## 👤 Patient Features
+
+Patients can use the platform to:
+
+* Register and securely log in
+* Create and manage their patient profile
+* Browse/search for doctors
+* View doctor information
+* Check doctor schedules
+* View available appointment slots
+* Book appointments based on doctor availability
+* Manage appointments
 * Upload medical records
-* View uploaded medical files
-* Receive file-access requests from doctors
+* View and manage uploaded medical files
+* Receive medical-record access requests from doctors
 * Approve or reject access requests
-* Revoke previously granted access
-* Book and manage appointments
-* Receive notifications
-
-### 👨‍⚕️ Doctor
-
-* Register and manage doctor profile
-* View patient-related information based on permissions
-* Request access to specific patient medical records
-* Access files after patient approval
-* Manage schedules and appointments
-* Add consultation notes
-* Receive notifications regarding access requests
-
-### 🛡️ Admin
-
-* Administrative access to the platform
-* Manage/verify healthcare-related entities
-* Support doctor approval workflows
-* Access administrative functionality
+* Revoke previously granted record access
+* Receive application notifications
+* Participate in consultation-related workflows
+* Provide reviews/feedback
 
 ---
 
-## 🔐 Secure Medical Record Access
+## 👨‍⚕️ Doctor Features
 
-The core feature of the project is its permission-based medical record access system.
+Doctors can use the platform to:
+
+* Register and securely log in
+* Create and manage their professional profile
+* Maintain doctor-related information
+* Manage their availability and schedules
+* Provide appointment slots for patients
+* View and manage appointments
+* Access relevant patient information according to permissions
+* Request access to specific patient medical records
+* View approved patient records
+* Add/manage consultation notes
+* Receive notifications
+* Participate in review and consultation workflows
+
+---
+
+## 🛡️ Admin Features
+
+The application also contains administrative functionality for managing the healthcare platform.
+
+Admin-related functionality includes:
+
+* Administrative authentication/access
+* Doctor verification and approval workflows
+* Management of healthcare-related entities
+* Platform-level administrative operations
+* Authorized access required for administrative workflows
+
+---
+
+# 📅 Appointment Booking System
+
+Appointment management is one of the major modules of the application.
+
+Patients can select doctors and book appointments according to the doctors' available schedules.
+
+### Appointment Flow
+
+```text
+Patient
+   │
+   ▼
+Browse / Select Doctor
+   │
+   ▼
+View Doctor Profile
+   │
+   ▼
+View Doctor Schedule
+   │
+   ▼
+Check Available Slots
+   │
+   ▼
+Select Date & Time
+   │
+   ▼
+Book Appointment
+   │
+   ▼
+Appointment Stored
+   │
+   ▼
+Doctor / Patient Manage Appointment
+   │
+   ▼
+Consultation
+```
+
+This allows appointments to be organized around the doctor's configured availability rather than using unrestricted booking times.
+
+---
+
+# 🩺 Doctor Scheduling
+
+Doctors can maintain their schedules so that patients can identify when they are available.
+
+The scheduling system works together with the appointment module:
+
+```text
+Doctor
+   │
+   ▼
+Defines Schedule
+   │
+   ▼
+Available Slots
+   │
+   ▼
+Patient Views Slots
+   │
+   ▼
+Patient Selects Slot
+   │
+   ▼
+Appointment Booked
+```
+
+This separates doctor availability from the actual appointment records.
+
+---
+
+# 📁 Medical Record Management
+
+Patients can upload and manage medical documents through the platform.
+
+Supported medical-record formats include common file types such as:
+
+* PDF
+* JPEG
+* PNG
+
+File uploads are processed by the backend using **Multer**.
+
+Medical records remain associated with their respective patients and are subject to backend access-control checks.
+
+---
+
+# 🔐 Patient-Controlled Medical Record Access
+
+Doctors may need previous medical reports while treating a patient. The application therefore provides a permission-based medical-record sharing mechanism.
+
+Instead of automatically exposing patient records to doctors, the application allows doctors to request access to specific records.
+
+### Record Access Flow
 
 ```text
 Patient uploads medical record
-            │
-            ▼
-   Medical record stored
-            │
-            ▼
- Doctor requests file access
-            │
-            ▼
- Patient receives request
-            │
-       ┌────┴────┐
-       ▼         ▼
-    Approve    Reject
-       │         │
-       ▼         ▼
-Doctor gets    Access
-  access       denied
+             │
+             ▼
+       Record is stored
+             │
+             ▼
+Doctor requests access to record
+             │
+             ▼
+Patient receives access request
+             │
+       ┌─────┴─────┐
+       │           │
+       ▼           ▼
+    Approve      Reject
+       │           │
+       ▼           ▼
+Doctor gains     Access
+permission       denied
        │
        ▼
-Patient can revoke access
+Patient can revoke permission
 ```
 
-A doctor cannot access a protected patient file merely by knowing its identifier. The backend checks the user's identity and access permissions before serving the requested file.
+The backend checks authorization before protected medical records are provided to a requester.
 
 ---
 
-## 🏗️ System Architecture
+# 📝 Consultation Management
+
+The platform includes consultation-related functionality that connects appointments with interactions between doctors and patients.
+
+Consultation functionality includes support for:
+
+* Doctor-patient consultations
+* Consultation notes
+* Appointment-related medical interactions
+* Relevant patient information during healthcare workflows
+
+This helps connect the appointment system with the medical-record functionality.
+
+---
+
+# ⭐ Reviews
+
+The application includes a review system that supports feedback related to healthcare interactions.
+
+This allows the platform to maintain review-related information alongside doctor and patient workflows.
+
+---
+
+# 🔔 Notification System
+
+Notifications are used to keep users informed about important events in the application.
+
+For example, notifications can be associated with:
+
+* Medical-record access requests
+* Approval/rejection of access requests
+* Healthcare workflow updates
+* Other user-related events
+
+The backend also includes **Nodemailer** for email-related functionality.
+
+---
+
+# 🔑 Authentication & Authorization
+
+## Authentication
+
+The application uses **JWT (JSON Web Token)** based authentication.
+
+A typical login flow is:
+
+```text
+User enters credentials
+        │
+        ▼
+Backend receives login request
+        │
+        ▼
+User retrieved from database
+        │
+        ▼
+Password verified using bcrypt
+        │
+        ▼
+JWT generated
+        │
+        ▼
+Authenticated user accesses application
+```
+
+Passwords are handled using **bcrypt** instead of being stored directly as plain-text passwords.
+
+---
+
+## Authorization
+
+Authentication answers:
+
+> **Who is the user?**
+
+Authorization answers:
+
+> **What is that user allowed to do?**
+
+Different users have different capabilities within the platform.
+
+```text
+                    Authenticated User
+                           │
+              ┌────────────┼────────────┐
+              │            │            │
+              ▼            ▼            ▼
+           Patient       Doctor        Admin
+              │            │            │
+        Patient Ops    Doctor Ops    Admin Ops
+```
+
+The backend performs authorization checks for protected operations such as medical-record access.
+
+---
+
+# 🏗️ System Architecture
 
 The application follows a full-stack client-server architecture.
 
 ```text
-┌───────────────────────────────┐
-│           Frontend            │
-│                               │
-│       React + Tailwind CSS    │
-└──────────────┬────────────────┘
-               │
-               │ HTTP / REST API
-               ▼
-┌───────────────────────────────┐
-│            Backend            │
-│                               │
-│       Node.js + Express.js    │
-└──────────────┬────────────────┘
-               │
-               │ SQL Queries
-               ▼
-┌───────────────────────────────┐
-│           Database            │
-│                               │
-│             MySQL             │
-└───────────────────────────────┘
+┌────────────────────────────────────┐
+│              FRONTEND              │
+│                                    │
+│       React + Tailwind CSS         │
+│                                    │
+│  User Interface & User Interaction │
+└─────────────────┬──────────────────┘
+                  │
+                  │ HTTP / REST APIs
+                  ▼
+┌────────────────────────────────────┐
+│              BACKEND               │
+│                                    │
+│       Node.js + Express.js         │
+│                                    │
+│ Authentication                    │
+│ Business Logic                     │
+│ Authorization                      │
+│ File Handling                      │
+└─────────────────┬──────────────────┘
+                  │
+                  │ SQL
+                  ▼
+┌────────────────────────────────────┐
+│             DATABASE               │
+│                                    │
+│               MySQL                │
+│                                    │
+│ Users                              │
+│ Profiles                           │
+│ Appointments                       │
+│ Medical Records                    │
+│ Access Requests                    │
+│ Notifications                      │
+│ Reviews                            │
+│ Consultation Data                  │
+└────────────────────────────────────┘
 ```
 
 ---
 
-## 🛠️ Tech Stack
+# 🛠️ Tech Stack
 
-### Frontend
+## Frontend
 
 * React
+* JavaScript
 * React Router
 * Axios
 * Tailwind CSS
 * Vite
-* JavaScript
 
-### Backend
+## Backend
 
 * Node.js
 * Express.js
@@ -129,48 +386,55 @@ The application follows a full-stack client-server architecture.
 
 ---
 
-## 🔑 Authentication & Authorization
+# 🔄 Application Workflow
 
-### Authentication
-
-The application uses **JWT-based authentication**.
-
-During login:
-
-1. The user submits their email and password.
-2. The backend retrieves the corresponding user.
-3. The submitted password is verified against the stored password hash.
-4. After successful authentication, a JWT is generated.
-5. Protected API requests use authentication information to verify the user.
-
-Passwords are handled using **bcrypt** rather than being stored as plain-text passwords.
-
-### Authorization
-
-Authentication determines **who the user is**, while authorization determines **what the user is allowed to access**.
-
-The application performs backend authorization checks before providing access to protected medical records.
-
-For example:
+A typical end-to-end healthcare interaction can look like:
 
 ```text
-Doctor requests patient file
-          │
-          ▼
-Is the doctor authenticated?
-          │
-          ▼
-Does approved access exist?
-       ┌──┴──┐
-      YES    NO
-       │      │
-       ▼      ▼
-     Allow   Deny
+Patient Registration / Login
+              │
+              ▼
+       Complete Profile
+              │
+              ▼
+         Find Doctor
+              │
+              ▼
+     View Doctor Details
+              │
+              ▼
+     Check Available Slots
+              │
+              ▼
+       Book Appointment
+              │
+              ▼
+       Doctor Consultation
+              │
+              ▼
+Doctor may require medical record
+              │
+              ▼
+     Request Record Access
+              │
+              ▼
+        Patient Approval
+              │
+              ▼
+   Authorized Record Access
+              │
+              ▼
+      Consultation Notes
+              │
+              ▼
+        Review / Feedback
 ```
+
+This workflow shows how the application's different modules work together rather than functioning as isolated features.
 
 ---
 
-## 📁 Project Structure
+# 📁 Project Structure
 
 ```text
 Hospital-Secure-File-Access-System/
@@ -178,7 +442,7 @@ Hospital-Secure-File-Access-System/
 ├── backend/
 │   │
 │   ├── configs/
-│   │   └── Database and application configuration
+│   │   └── Application and database configuration
 │   │
 │   ├── controllers/
 │   │   └── Application business logic
@@ -190,19 +454,19 @@ Hospital-Secure-File-Access-System/
 │   │   └── Database migrations
 │   │
 │   ├── models/
-│   │   └── Database access and models
+│   │   └── Database models and operations
 │   │
 │   ├── routes/
-│   │   └── Express API routes
+│   │   └── REST API routes
 │   │
 │   ├── scripts/
-│   │   └── Utility/setup scripts
+│   │   └── Setup and utility scripts
 │   │
 │   ├── uploads/
-│   │   └── Uploaded file handling
+│   │   └── File upload handling
 │   │
 │   ├── utils/
-│   │   └── Helper functions
+│   │   └── Helper utilities
 │   │
 │   ├── index.js
 │   └── package.json
@@ -210,64 +474,23 @@ Hospital-Secure-File-Access-System/
 ├── frontend/
 │   │
 │   ├── src/
-│   │   └── React application source code
+│   │   ├── React application source
+│   │   └── UI components/pages
 │   │
 │   ├── public/
 │   ├── package.json
 │   └── vite.config.js
 │
+├── .gitignore
+├── test-files.js
 └── README.md
 ```
 
 ---
 
-## 🔄 Medical File Access Workflow
+# 📡 Backend API Modules
 
-### 1. Upload
-
-A patient uploads a medical record.
-
-The backend uses **Multer** to process file uploads and stores metadata associated with the uploaded record.
-
-### 2. Access Request
-
-A doctor selects a patient's medical record and sends an access request.
-
-The request is initially stored with a pending status.
-
-```text
-Doctor → Access Request → Patient
-```
-
-### 3. Patient Decision
-
-The patient can:
-
-```text
-Approve
-   │
-   └── Doctor receives permission
-
-Reject
-   │
-   └── Doctor remains unauthorized
-```
-
-### 4. Protected File Access
-
-When a doctor attempts to access a medical file, the backend verifies that the required permission has been granted.
-
-Unauthorized requests are rejected.
-
-### 5. Revocation
-
-Patients can revoke previously granted access, preventing subsequent authorized access through the application.
-
----
-
-## 📡 API Overview
-
-The backend exposes REST-style API routes for the application's major modules.
+The backend exposes REST-style APIs for the application's major modules.
 
 ```text
 /api/auth
@@ -281,49 +504,13 @@ The backend exposes REST-style API routes for the application's major modules.
 /api/notifications
 ```
 
-These APIs connect the React frontend with the Express backend.
+These endpoints allow the React frontend to communicate with the Node.js/Express backend.
 
 ---
 
-## 📂 File Uploads
+# 🗄️ Main Application Entities
 
-Medical file uploads are handled using **Multer**.
-
-The application supports medical records in common formats including:
-
-* PDF
-* JPEG
-* PNG
-
-Uploaded files are associated with their respective users, while backend authorization controls access to protected records.
-
----
-
-## 🔔 Notifications
-
-The application includes a notification system for important events such as medical-record access requests and responses.
-
-Email-related functionality is supported using **Nodemailer**.
-
----
-
-## 📅 Appointment Management
-
-The platform also provides healthcare appointment functionality, including:
-
-* Doctor schedules
-* Available appointment slots
-* Appointment booking
-* Appointment management
-* Consultation-related functionality
-
----
-
-## 🗄️ Database
-
-The application uses **MySQL** as its relational database.
-
-Major application entities include:
+The MySQL database supports multiple connected healthcare entities.
 
 ```text
 Users
@@ -332,36 +519,50 @@ Users
 │
 └── Doctor Profiles
 
-Patients
-│
-├── Medical Files
-├── Appointments
-└── Record Access
 
 Doctors
 │
 ├── Schedules
+├── Appointment Slots
 ├── Appointments
-├── Access Requests
+├── Record Access Requests
 └── Consultation Notes
+
+
+Patients
+│
+├── Appointments
+├── Medical Records
+├── Record Permissions
+├── Consultations
+└── Reviews
+
+
+Platform
+│
+├── Notifications
+├── Reviews
+└── Administrative Data
 ```
 
-Additional entities support reviews and notifications.
+These relationships allow the different modules of the application to work together.
 
 ---
 
-## ⚙️ Local Setup
+# ⚙️ Installation & Local Setup
 
-### Prerequisites
+## Prerequisites
 
-Make sure the following are installed:
+Install:
 
 * Node.js
 * npm
 * MySQL
 * Git
 
-### 1. Clone the repository
+---
+
+## 1. Clone the Repository
 
 ```bash
 git clone https://github.com/karthikp2137/Hospital-Secure-File-Access-System.git
@@ -369,18 +570,22 @@ git clone https://github.com/karthikp2137/Hospital-Secure-File-Access-System.git
 cd Hospital-Secure-File-Access-System
 ```
 
-### 2. Install backend dependencies
+---
+
+## 2. Install Backend Dependencies
 
 ```bash
 cd backend
 npm install
 ```
 
-### 3. Configure environment variables
+---
 
-Create a `.env` file inside the backend directory and configure the environment variables required by the application.
+## 3. Configure Environment Variables
 
-For example:
+Create a `.env` file inside the backend directory.
+
+Example:
 
 ```env
 DB_HOST=your_database_host
@@ -391,25 +596,30 @@ DB_NAME=your_database_name
 JWT_SECRET=your_jwt_secret
 ```
 
-Add any email/service configuration required by the backend as appropriate.
+Add any additional email or application configuration required by the backend.
 
-> Never commit real passwords, API keys, database credentials, JWT secrets, or other private values to GitHub.
+> Never commit passwords, database credentials, JWT secrets, email credentials, API keys, or other sensitive values to GitHub.
 
-### 4. Configure MySQL
+---
 
-Create the required MySQL database and apply the project's database migrations/setup.
+## 4. Configure MySQL
 
-### 5. Start the backend
+Create the required MySQL database and run the database setup/migration scripts included with the project.
 
-From the `backend` directory:
+---
+
+## 5. Start the Backend
 
 ```bash
+cd backend
 npm start
 ```
 
-or use the development command configured by the project.
+Use the development command configured in `package.json` if running the project in development mode.
 
-### 6. Install frontend dependencies
+---
+
+## 6. Install Frontend Dependencies
 
 Open another terminal:
 
@@ -418,61 +628,88 @@ cd frontend
 npm install
 ```
 
-### 7. Start the frontend
+---
+
+## 7. Start the Frontend
 
 ```bash
 npm run dev
 ```
 
-Open the local URL displayed by Vite in your browser.
+Open the local development URL displayed by Vite.
 
 ---
 
-## 🔒 Security Considerations
+# 🔒 Security Features
 
-The project incorporates several security-related mechanisms:
+The project incorporates several security and access-control mechanisms, including:
 
 * Password hashing using bcrypt
 * JWT-based authentication
-* Role-aware application behavior
-* Backend authorization checks
+* User-role-aware functionality
+* Protected backend APIs
+* Authorization checks
 * Patient-controlled medical-record access
-* File-type restrictions for uploads
-* Access approval/rejection workflow
-* Access revocation
+* File upload restrictions
+* Access approval/rejection
+* Permission revocation
+* Environment-variable-based configuration
 
-> This is an educational project and should undergo additional security review and hardening before being used with real medical or personally identifiable information.
+> This project is intended for educational and demonstration purposes. Additional security, privacy, auditing, infrastructure, and regulatory work would be required before handling real healthcare data in production.
 
 ---
 
-## 🚀 Future Improvements
+# 🚀 Future Improvements
 
-Potential improvements include:
+Possible improvements include:
 
-* Encrypting medical files at rest
-* Cloud object storage integration
-* Fine-grained role-based access control (RBAC)
-* Expiring/time-limited file permissions
-* Comprehensive audit logs
+* Medical-file encryption at rest
+* Cloud object storage
 * Multi-factor authentication
+* More fine-grained Role-Based Access Control (RBAC)
+* Expiring medical-record permissions
+* Comprehensive audit logging
+* Advanced doctor search and filtering
+* Real-time notifications
+* Video consultation
+* Appointment reminders
+* Calendar integration
+* Payment integration
+* Prescription management
+* Electronic health-record integration
 * Rate limiting
-* Stronger upload validation and malware scanning
-* Automated testing
-* Docker-based deployment
-* Production deployment configuration
-* Improved monitoring and logging
+* Malware scanning for uploaded files
+* Automated unit and integration testing
+* Docker containerization
+* CI/CD pipeline
+* Production deployment
+* Monitoring and centralized logging
 
 ---
 
-## 🎯 Project Objective
+# 🎯 Project Objectives
 
-The main objective of this project is to demonstrate how a healthcare application can provide controlled access to sensitive medical records while maintaining a clear separation between **authentication**, **authorization**, and **patient-controlled permissions**.
+The project demonstrates the design and development of a full-stack healthcare management system where multiple healthcare workflows are integrated into a single platform.
 
-The project also demonstrates practical full-stack development concepts including REST APIs, relational databases, React-based interfaces, authentication, file uploads, notifications, and role-dependent workflows.
+The major objectives are to:
+
+* Connect patients and doctors digitally
+* Allow patients to discover doctors
+* Manage doctor schedules and availability
+* Allow appointment booking based on available slots
+* Support appointment and consultation workflows
+* Allow patients to maintain medical records
+* Provide controlled doctor access to patient records
+* Support doctor and patient profiles
+* Provide notifications and reviews
+* Support administrative and doctor-approval workflows
+* Demonstrate authentication and authorization in a full-stack application
+
+The project brings together **React frontend development, REST APIs, Node.js/Express backend development, MySQL database management, authentication, authorization, scheduling, file handling, and healthcare workflow design**.
 
 ---
 
-## 👨‍💻 Author
+# 👨‍💻 Author
 
 **Karthik Putta**
 
@@ -480,6 +717,8 @@ GitHub: `karthikp2137`
 
 ---
 
-## 📄 Disclaimer
+# 📄 Disclaimer
 
-This project is intended for educational and demonstration purposes. It should not be considered compliant with healthcare regulations such as HIPAA or other medical-data protection requirements without additional security, privacy, infrastructure, auditing, and compliance work.
+This project was developed for educational and demonstration purposes.
+
+It should not be considered compliant with HIPAA or any other healthcare-data regulation without additional work involving encryption, infrastructure security, privacy controls, auditing, regulatory compliance, data-retention policies, and professional security review.
