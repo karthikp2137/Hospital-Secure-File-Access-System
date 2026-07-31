@@ -1,226 +1,273 @@
-# 🏥 Hospital Management & Secure Medical Record System
 
-## Overview
-A full-stack healthcare platform that connects **Patients**, **Doctors**, and **Administrators** through a secure and efficient medical management system. Patients can discover doctors, book appointments, upload medical records, and control access to those records. Doctors can manage schedules, appointments, consultation notes, and securely access patient records after authorization. Administrators oversee doctor verification and platform management.
+# 🏥 Hospital Management & Secure Medical Record Access System
 
-The project is built using **React, Node.js, Express.js, MySQL, JWT, Tailwind CSS**, and is designed with a security-first approach by incorporating authentication, role-based authorization, password hashing, and encrypted medical record storage.
+<p align="center">
 
----
+![React](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61DAFB)
+![Express](https://img.shields.io/badge/Backend-Express.js-000000)
+![Node](https://img.shields.io/badge/Runtime-Node.js-339933)
+![MySQL](https://img.shields.io/badge/Database-MySQL-4479A1)
+![JWT](https://img.shields.io/badge/Auth-JWT-red)
+![AES256](https://img.shields.io/badge/Encryption-AES--256--GCM-purple)
+![Tailwind](https://img.shields.io/badge/UI-TailwindCSS-38BDF8)
 
-## Features
+</p>
 
-### 👤 Patient
-- Register and login securely
-- Search doctors by specialization
-- View doctor profiles
-- Book appointments
-- View appointment history
-- Upload medical records
-- Grant/Revoke doctor access to records
-- Receive notifications
-- Submit doctor reviews
-
-### 👨‍⚕️ Doctor
-- Secure login
-- Complete professional profile
-- Set available schedules
-- Manage appointments
-- View assigned patients
-- Add consultation notes
-- Request access to patient records
-- Access decrypted records after approval
-
-### 👨‍💼 Admin
-- Verify doctor registrations
-- Manage doctors
-- Monitor users
-- Manage appointments
-- Platform administration
+A full-stack healthcare platform that enables patients to discover doctors, book appointments, securely manage medical records, and collaborate with healthcare professionals through role-based access control and encrypted document storage.
 
 ---
 
-## Tech Stack
+# 📖 Overview
 
-### Frontend
-- React
-- Vite
-- Tailwind CSS
-- Axios
+The system is built around three roles:
 
-### Backend
-- Node.js
-- Express.js
+- 👤 Patient
+- 👨‍⚕️ Doctor
+- 👨‍💼 Administrator
 
-### Database
-- MySQL
+Patients can search doctors, book appointments, upload medical records and decide which doctor can access those records.
 
-### Security
-- JWT Authentication
-- bcrypt Password Hashing
-- AES-256-GCM File Encryption
-- Role-Based Access Control
+Doctors can manage schedules, appointments, consultation notes and access patient records only after authorization.
+
+Administrators verify doctors and manage the overall platform.
 
 ---
 
-## Project Workflow
+# ✨ Features
 
-1. Patient creates an account.
-2. Doctor registers and waits for admin approval.
-3. Admin verifies doctor.
-4. Doctor creates available schedules.
-5. Patient searches doctor.
-6. Patient books appointment.
-7. Doctor accepts consultation.
-8. Patient uploads medical records.
-9. Medical records are encrypted before storage.
-10. Doctor requests record access.
-11. Patient grants permission.
-12. System decrypts records only for authorized access.
-13. Doctor adds consultation notes.
-14. Patient can review the doctor.
+## 👤 Patient
+- Secure Registration & Login
+- Search Doctors
+- View Doctor Profiles
+- Book Appointments
+- View Appointment History
+- Upload Medical Records
+- Grant / Revoke Medical Record Access
+- Notifications
+- Doctor Reviews
+
+## 👨‍⚕️ Doctor
+- Secure Login
+- Profile Management
+- Availability Scheduling
+- Appointment Management
+- Consultation Notes
+- Request Record Access
+- View Approved Medical Records
+- Patient Management
+
+## 👨‍💼 Admin
+- Verify Doctors
+- Manage Users
+- Manage Appointments
+- Platform Administration
 
 ---
 
-## Authentication
+# 🛠 Tech Stack
 
-The application uses JWT-based authentication.
+| Category | Technologies |
+|----------|--------------|
+| Frontend | React, Vite, Tailwind CSS |
+| Backend | Node.js, Express.js |
+| Database | MySQL |
+| Authentication | JWT |
+| Password Security | bcrypt |
+| File Upload | Multer |
+| Email | Nodemailer |
+| Encryption | AES-256-GCM |
 
-- User logs in
-- Password verified using bcrypt
-- JWT generated
-- Token attached with every protected request
-- Backend verifies token before serving data
+---
 
-Role-based authorization ensures only valid users can access their respective modules.
+# 🏗 System Architecture
+
+```text
+             React Frontend
+                    │
+             Axios HTTP Requests
+                    │
+                    ▼
+        Express.js REST API Server
+                    │
+      ┌─────────────┼─────────────┐
+      │             │             │
+ Authentication  Business Logic  File Module
+      │             │             │
+      └─────────────┼─────────────┘
+                    │
+                 MySQL
+                    │
+        Encrypted Medical Files
+```
+
+---
+
+# 🔄 Complete Workflow
+
+```text
+Patient Registration
+        │
+        ▼
+Doctor Registration
+        │
+        ▼
+Admin Verification
+        │
+        ▼
+Doctor Creates Schedule
+        │
+        ▼
+Patient Searches Doctor
+        │
+        ▼
+Books Appointment
+        │
+        ▼
+Doctor Consultation
+        │
+        ▼
+Patient Uploads Medical Record
+        │
+        ▼
+AES-256-GCM Encryption
+        │
+        ▼
+Encrypted Storage
+        │
+        ▼
+Doctor Requests Access
+        │
+        ▼
+Patient Approval
+        │
+        ▼
+JWT + Permission Verification
+        │
+        ▼
+Decrypt Record
+        │
+        ▼
+Doctor Views Record
+```
+
+---
+
+# 🔐 Authentication & Authorization
+
+- JWT-based authentication
+- bcrypt password hashing
+- Protected API routes
+- Role-based authorization
+- Session validation
+- Permission-based record sharing
 
 ---
 
 # 🔒 Secure Medical Record Encryption
 
-Medical records are highly confidential. To protect them, every uploaded file is encrypted before being stored.
+Medical records contain highly sensitive information. Every uploaded document is protected using **AES-256-GCM encryption** before being stored.
 
-### Encryption Process
+## Encryption Workflow
 
-1. Patient uploads medical file.
-2. Backend validates file type.
-3. Random AES-256-GCM encryption key is generated.
-4. File is encrypted.
-5. Encrypted file is stored on server.
-6. Encryption metadata (IV, authentication tag, file information) is stored securely.
-7. Original plaintext file is discarded.
-
----
-
-### Record Access Workflow
-
-Doctor requests access
-
-↓
-
-Patient approves request
-
-↓
-
-JWT Authentication Verified
-
-↓
-
-Access Permission Verified
-
-↓
-
-Encrypted File Retrieved
-
-↓
-
-File Decrypted
-
-↓
-
-Medical Record Displayed
-
-Only doctors with explicit patient permission can access decrypted records.
-
----
-
-## Appointment Booking Workflow
-
-Patient
-
-↓
-
-Search Doctor
-
-↓
-
-View Available Slots
-
-↓
-
-Book Appointment
-
-↓
-
-Doctor Confirmation
-
-↓
-
-Consultation
-
-↓
-
-Upload Medical Record
-
-↓
-
-Encrypted Storage
-
-↓
-
-Future Consultation
-
----
-
-## Medical Record Management
-
-Patients can:
-
-- Upload reports
-- View uploaded reports
-- Manage permissions
-- Remove records
-
-Doctors can:
-
-- Request record access
-- View approved records
-- Add consultation notes
-
----
-
-## Notifications
-
-The notification module informs users about:
-
-- Appointment confirmation
-- Appointment cancellation
-- Record access approval
-- Doctor approval
-- Schedule updates
-
----
-
-## Reviews
-
-Patients can provide reviews after consultation.
-
-Doctors can view ratings and feedback to improve service quality.
-
----
-
-## Project Structure
-
+```text
+Medical File Upload
+        │
+        ▼
+Validate File
+        │
+        ▼
+Generate Random IV
+        │
+        ▼
+Encrypt using AES-256-GCM
+        │
+        ▼
+Generate Authentication Tag
+        │
+        ▼
+Store Encrypted File
+        │
+        ▼
+Store Encryption Metadata
 ```
+
+## Secure Access Workflow
+
+```text
+Doctor Requests Record
+        │
+        ▼
+Patient Grants Permission
+        │
+        ▼
+JWT Authentication
+        │
+        ▼
+Permission Verification
+        │
+        ▼
+Retrieve Encrypted File
+        │
+        ▼
+Decrypt File
+        │
+        ▼
+Secure Delivery
+```
+
+### Security Benefits
+
+- Encryption at rest
+- Permission-controlled access
+- Data confidentiality
+- Tamper detection with GCM authentication tag
+- Secure transmission over HTTPS
+
+---
+
+# 📅 Appointment Management
+
+```text
+Patient
+   │
+Search Doctor
+   │
+View Schedule
+   │
+Select Slot
+   │
+Book Appointment
+   │
+Doctor Accepts
+   │
+Consultation
+   │
+Medical Record Generated
+```
+
+---
+
+# 📂 Core Modules
+
+- Authentication
+- Patient Module
+- Doctor Module
+- Admin Module
+- Doctor Verification
+- Schedule Management
+- Appointment Booking
+- Appointment Management
+- Consultation Notes
+- Medical Records
+- Secure File Access
+- Notifications
+- Reviews
+
+---
+
+# 📁 Project Structure
+
+```text
 Hospital-System
 │
 ├── frontend
@@ -235,76 +282,48 @@ Hospital-System
 │   ├── routes
 │   ├── middleware
 │   ├── models
-│   ├── configs
+│   ├── config
 │   ├── utils
 │   └── server.js
 │
 └── database
-    └── migrations
 ```
 
 ---
 
-## Core Modules
+# 📡 REST API Modules
 
-- Authentication
-- Patient Management
-- Doctor Management
-- Doctor Approval
-- Doctor Scheduling
-- Appointment Booking
-- Appointment Management
-- Consultation Notes
-- Medical Records
-- Secure Record Access
-- Notifications
-- Reviews
-- Admin Dashboard
+| Module | Description |
+|--------|-------------|
+| Auth | Login & Registration |
+| Patient | Patient operations |
+| Doctor | Doctor operations |
+| Admin | Admin management |
+| Appointment | Booking & management |
+| Schedule | Doctor availability |
+| Medical Records | Upload & retrieval |
+| Notifications | Alerts |
+| Reviews | Ratings & feedback |
 
 ---
 
-## Security Features
-
-- JWT Authentication
-- bcrypt Password Hashing
-- AES-256-GCM File Encryption
-- Authorization Middleware
-- Role-Based Access Control
-- Secure API Endpoints
-- Permission-Based Record Sharing
-- Input Validation
-
----
-
-## Installation
+# 🚀 Installation
 
 ```bash
 git clone <repository-url>
 
 cd frontend
 npm install
+npm run dev
 
 cd ../backend
 npm install
-```
-
-Run frontend
-
-```bash
-npm run dev
-```
-
-Run backend
-
-```bash
 npm start
 ```
 
 ---
 
-## Environment Variables
-
-Backend
+# 🌍 Environment Variables
 
 ```env
 PORT=
@@ -323,36 +342,20 @@ ENCRYPTION_MASTER_KEY=
 
 ---
 
-## Future Enhancements
+# 🔮 Future Enhancements
 
-- Video consultation
-- Real-time chat
-- AI-assisted diagnosis
-- Cloud storage integration
-- Multi-factor authentication
-- Audit logs
-- Prescription generation
-- Mobile application
-
----
-
-## Learning Outcomes
-
-- Full-stack application development
-- REST API design
-- JWT authentication
-- Secure password storage
-- MySQL database design
-- Role-based authorization
-- Appointment management
-- Medical record management
-- Secure file encryption
-- Modern React development
+- Video Consultation
+- AI Health Assistant
+- Cloud Storage
+- Audit Logs
+- Multi-Factor Authentication
+- Digital Prescriptions
+- Mobile Application
 
 ---
 
-## Author
+# 👨‍💻 Author
 
 **Karthik Putta**
 
-Built as a full-stack healthcare management platform focusing on secure medical record management, appointment scheduling, and role-based access control.
+Built to demonstrate modern full-stack development, secure healthcare workflows, role-based authorization, appointment management, and encrypted medical record handling.
